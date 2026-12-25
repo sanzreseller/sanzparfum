@@ -1,0 +1,11 @@
+WEBSITE VANILLORA
+
+Cara buka: ekstrak zip, lalu klik dua kali index.html (perlu internet untuk font dan library).
+
+Yang perlu kamu isi, semuanya di js/config.js:
+- Nomor WhatsApp, Instagram, email
+- Alamat toko, jam buka, link Google Maps
+- Ulasan asli pembeli
+- Aroma tiap varian, bahan botol, dan bahan kotak (sekarang masih contoh)
+
+Catatan: isi js/assets-data.js adalah model botol 3D dan gambar label. Tidak perlu diedit.

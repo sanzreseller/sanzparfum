@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanillora Eau de Parfum</title>
+<meta name="claude:search" content="Website brand parfum Vanillora dengan tiga varian: Vanilla, Fresh, dan Wood. Ada panggung botol yang bisa digeser, botol 3D yang bisa diputar, kemasan, lokasi, ulasan, dan cara pesan. Tampilan dark gold yang sinematik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#beranda"><img src="assets/logo-mark.png" alt="" width="26" height="31"><span>Vanillora</span></a>
+  <nav aria-label="Halaman">
+    <a href="#beranda">Beranda</a>
+    <a href="#aroma">Aroma</a>
+    <a href="#kemasan">Kemasan</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#pesan">Pesan</a>
+  </nav>
+</header>
+
+<main>
+<!-- Halaman 1 -->
+<section class="hero" id="beranda" data-nav="dark">
+  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <h1>Vanillora</h1>
+    <p>Eau de parfum dalam tiga karakter: vanilla yang hangat, fresh yang jernih, dan wood yang dalam. Pilih yang paling terasa seperti dirimu.</p>
+    <div class="actions">
+      <a class="btn" href="#aroma">Kenali aromanya</a>
+      <a class="link" href="#pesan">Cara memesan</a>
+    </div>
+  </div>
+
+  <div class="stage" id="stage" tabindex="0" role="group" aria-label="Koleksi botol. Geser, klik botol di belakang, atau pakai tombol panah."></div>
+
+  <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+  <div class="callout" data-key="varian"><strong></strong><span></span></div>
+  <div class="callout" data-key="tutup"><strong></strong><span></span></div>
+  <div class="callout" data-key="botol"><strong></strong><span></span></div>
+
+  <div class="switcher">
+    <button class="arrow" id="prev" aria-label="Botol sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="now" aria-live="polite"><b id="now-name">Vanilla</b><small>Geser atau klik botol di belakang</small></div>
+    <button class="arrow" id="next" aria-label="Botol berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <p class="sample-note">Keterangan bahan dan aroma di situs ini masih contoh.</p>
+  <div class="bar top" aria-hidden="true"></div><div class="bar bottom" aria-hidden="true"></div>
+  <div class="sweep" id="sweep" aria-hidden="true"></div>
+</section>
+
+<!-- Halaman 2 -->
+<section class="aroma" id="aroma" data-nav="dark" aria-label="Detail tiap varian">
+  <div class="viewer">
+    <div class="viewer-canvas" id="viewer"></div>
+    <img class="viewer-photo" id="viewer-photo" src="assets/bottle-vanilla.webp" alt="Foto botol Vanillora">
+    <div class="view-toggle" role="group" aria-label="Mode tampilan">
+      <button id="mode-3d" aria-pressed="true">Model 3D</button>
+      <button id="mode-photo" aria-pressed="false">Foto asli</button>
+    </div>
+    <p class="drag-hint" id="drag-hint">Tarik botol untuk memutar</p>
+  </div>
+
+  <div class="info" id="info">
+    <h2 id="a-name">Vanilla</h2>
+    <p class="lead" id="a-lead"></p>
+    <dl class="notes" id="a-notes"></dl>
+    <p class="wear" id="a-wear"></p>
+  </div>
+
+  <div class="shots" id="shots">
+    <figure><div><img id="shot-spray" src="assets/spray-vanilla.webp" alt="Pompa spray dan tutup kristal"></div><figcaption>Spray</figcaption></figure>
+    <figure><div><img id="shot-base" src="assets/base-vanilla.webp" alt="Alas botol kaca tebal"></div><figcaption>Botol</figcaption></figure>
+    <figure><div><img id="shot-logo" class="is-label" src="assets/logo-vanilla.webp" alt="Logo pada label"></div><figcaption>Logo</figcaption></figure>
+  </div>
+
+  <div class="carousel">
+    <button class="arrow" id="a-prev" aria-label="Varian sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="tabs" id="a-tabs"></div>
+    <button class="arrow" id="a-next" aria-label="Varian berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<!-- Halaman 3 -->
+<section class="boxes" id="kemasan" data-nav="light">
+  <h2>Kotaknya bagian dari hadiahnya</h2>
+  <p class="sub">Tiga kemasan dengan bingkai emas yang sama, masing-masing membawa warna aromanya.</p>
+  <div class="box-grid" id="box-grid"></div>
+</section>
+
+<!-- Halaman 4 -->
+<section class="visit" id="lokasi" data-nav="dark">
+  <div class="place">
+    <h2>Coba langsung di toko</h2>
+    <div class="map">
+      <svg viewBox="0 0 600 360" role="img" aria-label="Peta ilustrasi lokasi toko">
+        <g class="streets">
+          <path d="M-20 270 C120 250 190 200 300 196 S500 150 630 90"/>
+          <path d="M90 -20 L170 140 L150 380"/>
+          <path d="M380 -20 L330 120 L420 380"/>
+          <path class="thin" d="M-20 90 L250 70 L630 210"/>
+          <path class="thin" d="M-20 180 L140 150"/><path class="thin" d="M230 380 L260 230 L250 70"/>
+          <path class="thin" d="M460 -20 L500 160 L630 300"/><path class="thin" d="M400 300 L630 260"/>
+        </g>
+        <path class="river" d="M-20 340 C150 300 260 350 380 310 S540 340 630 320"/>
+        <g class="pin" transform="translate(318 190)">
+          <circle class="pulse" r="12"/>
+          <path d="M0 0 C-6 -16 -22 -24 -22 -42 a22 22 0 1 1 44 0 C22 -24 6 -16 0 0Z"/>
+          <circle cy="-42" r="8"/>
+        </g>
+      </svg>
+      <span class="map-tag">Peta ilustrasi</span>
+    </div>
+    <p class="address" id="address"></p>
+    <p class="hours" id="hours"></p>
+    <a class="btn" id="maps-link" target="_blank" rel="noopener">Buka di Google Maps</a>
+    <p class="hint" id="maps-hint"></p>
+  </div>
+  <div class="reviews">
+    <h2>Kata pembeli</h2>
+    <ul id="review-list"></ul>
+    <a class="link" id="review-link" target="_blank" rel="noopener">Kirim ulasanmu lewat WhatsApp</a>
+    <p class="hint" id="review-hint" role="status"></p>
+  </div>
+</section>
+
+<!-- Halaman 5 -->
+<section class="order" id="pesan" data-nav="dark">
+  <h2>Cara memesan</h2>
+  <ol class="steps">
+    <li><b>Pilih varian</b><span>Vanilla, Fresh, atau Wood.</span></li>
+    <li><b>Kirim pesan</b><span>Isi form di bawah, lalu kirim lewat WhatsApp.</span></li>
+    <li><b>Bayar</b><span>Admin mengirim total dan cara pembayaran.</span></li>
+    <li><b>Terima paket</b><span>Botol dikemas dalam kotaknya dan dikirim.</span></li>
+  </ol>
+
+  <div class="order-grid">
+    <form id="order-form" novalidate>
+      <fieldset>
+        <legend>Varian</legend>
+        <div class="picks" id="picks"></div>
+      </fieldset>
+      <div class="row">
+        <label for="nama">Nama<input id="nama" autocomplete="name" placeholder="Nama penerima"></label>
+        <div class="qty"><span id="qty-label">Jumlah</span>
+          <div role="group" aria-labelledby="qty-label">
+            <button type="button" id="minus" aria-label="Kurangi">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="Tambah">+</button>
+          </div>
+        </div>
+      </div>
+      <label for="kota">Alamat pengiriman<input id="kota" autocomplete="street-address" placeholder="Jalan, kecamatan, kota"></label>
+      <button class="btn" type="submit">Kirim pesanan ke WhatsApp</button>
+      <p class="hint" id="order-hint" role="status"></p>
+    </form>
+    <div class="contact">
+      <h3>Kontak</h3>
+      <dl id="contacts"></dl>
+    </div>
+  </div>
+  <footer>Vanillora Eau de Parfum</footer>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="js/config.js"></script>
+<script src="js/assets-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/viewer.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
